@@ -61,7 +61,7 @@ async function loadCustomerData() {
         preExistingTable.remove();
       }
 
-      document.body.appendChild(table);
+      document.getElementById('customerHolder').appendChild(table);
     });
 }
 
