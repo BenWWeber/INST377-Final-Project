@@ -28,131 +28,81 @@ async function getUserArtists(username, period, limit) {
     return data;
 }
 
+let artistGrid = null;
 async function showTopArtists(artists){
 
-    const artistTable = document.createElement('table');
-    artistTable.setAttribute('id', 'topArtistTable');
+    const data = artists.topartists.artist.map(artist => [
+        artist.name,
+        Number(artist.playcount)
+    ]);
 
-    const headerRow = document.createElement('tr');
-    const nameHeader = document.createElement('th');
-    const playcountHeader = document.createElement('th');
-    nameHeader.textContent = 'Artist Name'
-    playcountHeader.textContent = 'Play Count'
-    headerRow.append(nameHeader)
-    headerRow.append(playcountHeader)
-    artistTable.append(headerRow)
-    console.log(artists)
-    artists.topartists.artist.forEach((artist) => {
-        const r =  document.createElement('tr');
-        const namedd = document.createElement('td');
-        const playcountd = document.createElement('td');
-
-        namedd.textContent = artist.name
-        playcountd.textContent = artist.playcount
-
-        r.append(namedd)
-        r.append(playcountd)
-
-        artistTable.append(r)
-    });
-
-    // delete old table
-    const preExistingTable = document.getElementById('topArtistTable');
-    if (preExistingTable) {
-        preExistingTable.remove();
+    // delete old grid
+    if (artistGrid) {
+        artistGrid.destroy();
+        artistGrid = null;
     }
 
-    document.getElementById('topArtistHolder').append(artistTable)
+    artistGrid = new gridjs.Grid({
+        columns: ['Artist Name', 'Play Count'],
+        data: data,
+        pagination: { limit: 10 },
+        search: true,
+        sort: true
+    });
+
+    artistGrid.render(document.getElementById('topArtistHolder'));
 }
 
+let albumGrid = null;
 async function showTopAlbums(albums){
 
-    console.log('showing top albums')
-    console.log(albums)
+    const data = albums.topalbums.album.map(album => [
+        album.name,
+        album.artist.name,
+        Number(album.playcount)
+    ]);
 
-    const trackTable = document.createElement('table');
-    trackTable.setAttribute('id', 'topAlbumTable');
-
-    const headerRow = document.createElement('tr');
-    const nameHeader = document.createElement('th');
-    const artistHeader = document.createElement('th');
-    const playcountHeader = document.createElement('th');
-    nameHeader.textContent = 'Album Name'
-    artistHeader.textContent = 'Artist Name'
-    playcountHeader.textContent = 'Play Count'
-    headerRow.append(nameHeader)
-    headerRow.append(artistHeader)
-    headerRow.append(playcountHeader)
-    trackTable.append(headerRow)
-
-    albums.topalbums.album.forEach((album) => {
-        const r =  document.createElement('tr');
-        const titled = document.createElement('td');
-        const artistd = document.createElement('td');
-        const playcountd = document.createElement('td');
-
-        titled.textContent = album.name
-        artistd.textContent = album.artist.name
-        playcountd.textContent = album.playcount
-
-        r.append(titled)
-        r.append(artistd)
-        r.append(playcountd)
-
-        trackTable.append(r)
-    });
-
-    // delete old table
-    const preExistingTable = document.getElementById('topAlbumTable');
-    if (preExistingTable) {
-        preExistingTable.remove();
+    // delete old grid
+    if (albumGrid) {
+        albumGrid.destroy();
+        albumGrid = null;
     }
 
-    document.getElementById('topAlbumHolder').append(trackTable)
+    albumGrid = new gridjs.Grid({
+        columns: ['Title', 'Artist', 'Play Count'],
+        data: data,
+        pagination: { limit: 10 },
+        search: true,
+        sort: true
+    });
+
+    albumGrid.render(document.getElementById('topAlbumHolder'));
 }
 
+let trackGrid = null;
 async function showTopTracks(tracks){
 
-    console.log(tracks)
-    const trackTable = document.createElement('table');
-    trackTable.setAttribute('id', 'topTrackTable');
+    const data = tracks.toptracks.track.map(track => [
+        track.name,
+        track.artist.name,
+        Number(track.playcount)
+    ]);
 
-    const headerRow = document.createElement('tr');
-    const nameHeader = document.createElement('th');
-    const artistHeader = document.createElement('th');
-    const playcountHeader = document.createElement('th');
-    nameHeader.textContent = 'Song Name'
-    artistHeader.textContent = 'Artist Name'
-    playcountHeader.textContent = 'Play Count'
-    headerRow.append(nameHeader)
-    headerRow.append(artistHeader)
-    headerRow.append(playcountHeader)
-    trackTable.append(headerRow)
-
-    tracks.toptracks.track.forEach((track) => {
-        const r =  document.createElement('tr');
-        const titled = document.createElement('td');
-        const artistd = document.createElement('td');
-        const playcountd = document.createElement('td');
-
-        titled.textContent = track.name
-        artistd.textContent = track.artist.name
-        playcountd.textContent = track.playcount
-
-        r.append(titled)
-        r.append(artistd)
-        r.append(playcountd)
-
-        trackTable.append(r)
-    });
-
-    // delete old table
-    const preExistingTable = document.getElementById('topTrackTable');
-    if (preExistingTable) {
-        preExistingTable.remove();
+    // delete old grid
+    if (trackGrid) {
+        trackGrid.destroy();
+        trackGrid = null;
     }
 
-    document.getElementById('topTrackHolder').append(trackTable)
+    trackGrid = new gridjs.Grid({
+        columns: ['Title', 'Artist', 'Play Count'],
+        data: data,
+        pagination: { limit: 10 },
+        search: true,
+        sort: true
+    });
+
+    trackGrid.render(document.getElementById('topTrackHolder'));
 }
 
 async function getAlbumArt(song, artist) {
@@ -174,18 +124,109 @@ async function getAlbumArt(song, artist) {
 
 async function loadTables(){
     var period = document.getElementById('periodSelector').value;
-    var ammount = document.getElementById('ammountSelector').value;
+    //var amount = document.getElementById('amountSelector').value;
+    var amount = 200;
 
-    console.log(period, ammount)
+    console.log(period, amount)
 
-    var topTracks = await getUserTracks(username, period, ammount); // save for db entry
-    showTopAlbums( await getUserAlbums(username, period, ammount));
-    showTopArtists(await getUserArtists(username, period, ammount));
+    var topTracks = await getUserTracks(username, period, amount); // save for art 
+    showTopAlbums( await getUserAlbums(username, period, amount));
+    showTopArtists(await getUserArtists(username, period, amount));
     showTopTracks(topTracks);
 
-    addUserTracks(topTracks);
+    getTopArt(topTracks);
 }
 
+async function getTopArt(resultJson) {
+
+    const topTracks = new Map(); 
+
+    console.log('result json', resultJson)
+    for (const track of resultJson.toptracks.track) {
+        const artistName = track.artist.name;
+        const trackName = track.name;
+        // no duplicate artists for variety
+        if (!topTracks.has(artistName)) {
+            topTracks.set(artistName, trackName);
+        }
+    }
+
+    const artHolder = document.createElement('div');
+    artHolder.setAttribute('class', 'track');
+    for (const [artist, track] of topTracks) {
+        artUrl = await getAlbumArt(track, artist)
+        console.log(artUrl)
+
+        if(artUrl){
+            const art = document.createElement('img');
+            art.setAttribute('src', artUrl);
+            artHolder.append(art)
+
+            VanillaTilt.init(art, {
+                max: 10,     
+                scale: 1.05, 
+                speed: 700, 
+                glare: true,
+                'max-glare': 0.3,
+            });
+
+        }
+
+    }
+
+    document.getElementById('displayRight').append(artHolder)
+}
+
+
+async function addArt(tracks){
+    console.log(tracks)
+
+    var artists = [];
+
+    tracks.toptracks.track.forEach(async (track) => {
+        // only one img per artist
+        if(!artists.includes(track.artist.name)){
+
+                for (const [artist, track] of topTracks) {
+                    artUrl = await getAlbumArt(track, artist)
+
+                    if(artUrl){
+                        artists.push(track.artist.name)
+
+                        const art = document.createElement('img');
+                        art.setAttribute('src', artUrl);
+                        artHolder.append(art)
+
+                        VanillaTilt.init(art, {
+                            max: 10,     
+                            scale: 1.05, 
+                            speed: 700, 
+                            glare: true,
+                            'max-glare': 0.3,
+                        });
+
+                    }
+
+                }
+
+            artists.push(track.artist.name)
+            const img = document.createElement('img');
+            const titled = document.createElement('td');
+            const artistd = document.createElement('td');
+            const playcountd = document.createElement('td');
+
+            titled.textContent = track.name
+            artistd.textContent = track.artist.name
+            playcountd.textContent = track.playcount
+
+            r.append(titled)
+            r.append(artistd)
+            r.append(playcountd)
+
+            trackTable.append(r)
+        }
+    });
+}
 
 async function addUserTracks(tracks) {
 
@@ -197,7 +238,7 @@ async function addUserTracks(tracks) {
 
         await fetch(`/addUserTracks`, {
             method: 'POST',
-            body: JSON.stringify({ // NOT DONE
+            body: JSON.stringify({
             title: `${title}`,
             artist: `${artist}`,
             streams: `${playcount}`,
@@ -215,4 +256,8 @@ async function addUserTracks(tracks) {
 
 
 
-window.onload = loadTables();
+window.onload = loadTables;
+
+
+
+//window.onload = addUserTracks(await getUserTracks(username, 'overall', 10));

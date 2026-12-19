@@ -39,6 +39,10 @@ body {
 }
 #displayRight{
     width: 40%;
+    position: fixed;
+    top: 0;
+    margin-left: 60%;
+    z-index: -1;
 }
 #homeLeft{
     width: 50%;

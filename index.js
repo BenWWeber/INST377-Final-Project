@@ -144,6 +144,22 @@ app.post('/addUserTracks', async (req, res) => {
   }
 });
 
+app.get('/getSiteTopTracks', async (req, res) => {
+  console.log('Attempting to get sites top tracks');
+
+  const { data, error } = await supabase.from('usertoptracks').select();
+
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'An error occurred when attempting to retrieve your data',
+    });
+  } else {
+    console.log(`Recieved Data: ${JSON.stringify(data)}`);
+    res.json(data);
+  }
+});
 
 app.post('/customer', async (req, res) => {
   console.log('Attempting to add Customer');
