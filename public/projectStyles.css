@@ -3,18 +3,132 @@ body {
 }
 
 .navElement{
-    color: white;
-    padding: 10px;
+    border-radius: 5px;
+    color: rgb(0, 0, 0);
+    padding: 10px 0px;
     font-family: sans-serif;
+    text-align: center;
+    width: 100%;
+}
+.myNav > a{
+    width: 130px;
+}
+.myNav > a:not(:first-child){
+    border-left: 2px solid black;
 }
 .navElement:hover{
-    background-color: rgb(6, 45, 78);
+    background-color: rgb(221, 227, 231);
 }
 .myNav {
-    background-color: rgb(1, 83, 155);
+    background-color: rgba(255, 255, 255, 0.94);
     display: flex;
     justify-content: center;
     position: fixed;
     bottom: 0;
     width: 100%;
+    padding: 5px 0;
+}
+
+#helpLeft{
+    width: 50%;
+    padding: 10% 0 0 10%;
+}
+#displayLeft{
+    width: 50%;
+    padding: 5% 0 0 10%;
+}
+#displayRight{
+    width: 40%;
+}
+#homeLeft{
+    width: 50%;
+    padding: 20% 0 0 10%;
+}
+#homeRight{
+    width: 40%;
+}
+
+.scroller {
+  height: 100%;
+  overflow: hidden;
+}
+
+
+.track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: scroll-up 200s linear infinite;
+}
+
+.track img {
+  width: 80%;
+  display: block;
+  z-index: 1;
+
+}
+.track img:hover {
+  z-index: 2;
+}
+
+@keyframes scroll-up {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+
+
+/* buttons */
+.button-4 {
+  appearance: none;
+  background-color: #FAFBFC;
+  border: 1px solid rgba(27, 31, 35, 0.15);
+  border-radius: 6px;
+  box-shadow: rgba(27, 31, 35, 0.04) 0 1px 0, rgba(255, 255, 255, 0.25) 0 1px 0 inset;
+  box-sizing: border-box;
+  color: #24292E;
+  cursor: pointer;
+  display: inline-block;
+  font-family: -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  font-size: 14px;
+  list-style: none;
+  padding: 6px 16px;
+  position: relative;
+  transition: background-color 0.2s cubic-bezier(0.3, 0, 0.5, 1);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  vertical-align: middle;
+  white-space: nowrap;
+  word-wrap: break-word;
+}
+
+.button-4:hover {
+  background-color: #F3F4F6;
+  text-decoration: none;
+  transition-duration: 0.1s;
+}
+
+.button-4:disabled {
+  background-color: #FAFBFC;
+  border-color: rgba(27, 31, 35, 0.15);
+  color: #959DA5;
+  cursor: default;
+}
+
+.button-4:active {
+  background-color: #EDEFF2;
+  box-shadow: rgba(225, 228, 232, 0.2) 0 1px 0 inset;
+  transition: none 0s;
+}
+
+.button-4:focus {
+  outline: 1px transparent;
+}
+
+.button-4:before {
+  display: none;
+}
+
+.button-4:-webkit-details-marker {
+  display: none;
 }

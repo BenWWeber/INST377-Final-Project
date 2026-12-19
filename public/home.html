@@ -3,18 +3,35 @@
 <head>
     <title>Home</title>
     <script src="home.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
     <link rel="stylesheet" href="projectStyles.css">
 </head>
 
-<body>
-    <h1>its home</h1>
+<body style="display: flex;">
+    <div id="homeLeft">
+        <h1>Music Data Visualizer</h1>
 
+        <p>
+            Welcome to the Music data visualizer! to start,<br>
+            please enter your last.fm username:
+        </p>
+
+        <form action="/display" method="GET">
+            <input required name="username" placeholder="username" style="font-size: large;">
+            <button class="button-4" type="submit" >Look Up</button>
+        </form>
+    </div>
+
+    <div class="scroller" id="homeRight">
+
+    </div>
 </body>
 
 
 <nav class="myNav">
+    <a href="/"><div class="navElement">Home</div></a>
     <a href="/about"><div class="navElement">About</div></a>
-    <a href="/home"><div class="navElement">Home</div></a>
+    <a href="/help"><div class="navElement">Help</div></a>
     <a href="/customer_info"><div class="navElement">Customers</div></a>
 </nav>
 
