@@ -9,10 +9,13 @@
     <script src="https://cdn.jsdelivr.net/npm/gridjs/dist/gridjs.umd.js"></script>
 </head>
 
-<body >
+<body>
+    <div id="loadingmsg">Loading...</div>
+
     <div id="displayLeft">
         <h1>Music Data Visualizer</h1>
 
+        <h2 id="userGreeting"></h2>
 
         <form onsubmit="loadTables(); return false;">
             <!--<label>Number of Results: </label> taking this out because it makes more sense to have it hard coded
@@ -31,7 +34,7 @@
             </select>
             <br>
 
-            <button class="button-4" type="submit" >Look Up</button>
+            <button class="button-4" type="submit" style="margin-top: 10px" >Look Up</button>
         </form>
 
 
@@ -41,14 +44,15 @@
 
     </div>
 
-    <div id="holderHolder" style="padding: 50px">
-        <div id="topTrackHolder"></div>
-        <div id="topAlbumHolder"></div>
-        <div id="topArtistHolder"></div>
-
-        <div id="gridTrack"></div>
-        <div id="gridAlbum"></div>
-        <div id="gridArtist"></div>
+    <div id="holderHolder" style="padding: 2% 0 7% 10%;">
+        <h2>Top Tracks</h2>
+        <div id="topTrackHolder" class="tableHolder"></div>
+        <br>
+        <h2>Top Albums</h2>
+        <div id="topAlbumHolder" class="tableHolder"></div>
+        <br>
+        <h2>Top Artists</h2>
+        <div id="topArtistHolder" class="tableHolder"></div>
     </div>
 
 </body>
@@ -56,9 +60,8 @@
 
 <nav class="myNav">
     <a href="/"><div class="navElement">Home</div></a>
+    <a href="/site_stats"><div class="navElement">Site Stats</div></a>
     <a href="/about"><div class="navElement">About</div></a>
-    <a href="/help"><div class="navElement">Help</div></a>
-    <a href="/customer_info"><div class="navElement">Customers</div></a>
 </nav>
 
 </html>

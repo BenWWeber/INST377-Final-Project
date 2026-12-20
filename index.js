@@ -25,6 +25,10 @@ app.get('/about', (req, res) => {
   res.sendFile('public/about.html', { root: __dirname });
 });
 
+app.get('/site_stats', (req, res) => {
+  res.sendFile('public/site_stats.html', { root: __dirname });
+});
+
 app.get('/help', (req, res) => {
   res.sendFile('public/help.html', { root: __dirname });
 });

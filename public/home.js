@@ -55,16 +55,21 @@ async function getAlbumArt(song, artist) {
     const searchTerm = encodeURIComponent(`${song} ${artist}`);
     const url = `https://itunes.apple.com/search?term=${searchTerm}&entity=song&limit=5`;
 
-    const response = await fetch(url);
-    const data = await response.json();
+    try{
+        const response = await fetch(url);
+        const data = await response.json();
 
-    // if we dont get anything
-    if (data.resultCount === 0) return null;
+        // if we dont get anything
+        if (data.resultCount === 0) return null;
 
-    var art = data.results[0].artworkUrl100;
-    art = art.replaceAll("100", "1000"); // switch 100x100 to 1000x1000 for higher res art
+        var art = data.results[0].artworkUrl100;
+        art = art.replaceAll("100", "1000"); // switch 100x100 to 1000x1000 for higher res art
 
-    return art;
+        return art;
+    }
+    catch{
+        return false;
+    }
 }
 
 window.onload = getTopTracks;

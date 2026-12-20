@@ -1,5 +1,7 @@
 const params = new URLSearchParams(window.location.search);
 const username = params.get('username');
+const TABLE_ROWS = 10;
+
 
 async function getUserTracks(username, period, limit) {
 
@@ -43,11 +45,14 @@ async function showTopArtists(artists){
     }
 
     artistGrid = new gridjs.Grid({
-        columns: ['Artist Name', 'Play Count'],
+        columns: [
+            {name: 'Artist Name', width: '80%'}, 
+            {name:'Streams', width: '20%'}],
         data: data,
-        pagination: { limit: 10 },
-        search: true,
-        sort: true
+        width:'100%',
+        pagination: { limit: TABLE_ROWS },
+        search: false,
+        sort: false
     });
 
     artistGrid.render(document.getElementById('topArtistHolder'));
@@ -69,11 +74,14 @@ async function showTopAlbums(albums){
     }
 
     albumGrid = new gridjs.Grid({
-        columns: ['Title', 'Artist', 'Play Count'],
+        columns: [
+            {name: 'Title', width: '50%', sort: false},
+             {name: 'Artist', width: '35%', sort: true},
+              {name: 'Streams', width: '15%', sort: true}],
         data: data,
-        pagination: { limit: 10 },
-        search: true,
-        sort: true
+        width:'100%',
+        pagination: { limit: TABLE_ROWS },
+        search: false
     });
 
     albumGrid.render(document.getElementById('topAlbumHolder'));
@@ -95,11 +103,13 @@ async function showTopTracks(tracks){
     }
 
     trackGrid = new gridjs.Grid({
-        columns: ['Title', 'Artist', 'Play Count'],
+        columns: [{name: 'Title', width: '50%', sort: false},
+             {name: 'Artist', width: '35%', sort: true},
+              {name: 'Streams', width: '15%', sort: true}],
         data: data,
-        pagination: { limit: 10 },
-        search: true,
-        sort: true
+        width:'100%',
+        pagination: { limit: TABLE_ROWS },
+        search: false,
     });
 
     trackGrid.render(document.getElementById('topTrackHolder'));
@@ -110,31 +120,48 @@ async function getAlbumArt(song, artist) {
     const searchTerm = encodeURIComponent(`${song} ${artist}`);
     const url = `https://itunes.apple.com/search?term=${searchTerm}&entity=song&limit=5`;
 
-    const response = await fetch(url);
-    const data = await response.json();
+    try{
+        const response = await fetch(url);
+        const data = await response.json();
 
-    // if we dont get anything
-    if (data.resultCount === 0) return null;
+        // if we dont get anything
+        if (data.resultCount === 0) return null;
 
-    var art = data.results[0].artworkUrl100;
-    art = art.replaceAll("100", "1000"); // switch 100x100 to 1000x1000 for higher res art
+        var art = data.results[0].artworkUrl100;
+        art = art.replaceAll("100", "1000"); // switch 100x100 to 1000x1000 for higher res art
 
-    return art;
+        return art;
+    }
+    catch{
+        return false;
+    }
 }
 
 async function loadTables(){
-    var period = document.getElementById('periodSelector').value;
+    var period = document.getElementById('periodSelector');
+    var periodVal = period.value;
+    var periodText = period.options[period.selectedIndex].text;
+
     //var amount = document.getElementById('amountSelector').value;
     var amount = 200;
 
     console.log(period, amount)
 
-    var topTracks = await getUserTracks(username, period, amount); // save for art 
-    showTopAlbums( await getUserAlbums(username, period, amount));
-    showTopArtists(await getUserArtists(username, period, amount));
+    var topTracks = await getUserTracks(username, periodVal, amount); // save for art 
+    showTopAlbums( await getUserAlbums(username, periodVal, amount));
+    showTopArtists(await getUserArtists(username, periodVal, amount));
     showTopTracks(topTracks);
 
     getTopArt(topTracks);
+
+
+    const greetingHolder = document.getElementById('userGreeting');
+    if(periodText == 'Overall'){
+        greetingHolder.textContent = `${username}'s all time listening stats`;
+    }
+    else{
+        greetingHolder.textContent = `${username}'s listening stats over the last ${periodText.toLowerCase()}`;
+    }
 }
 
 async function getTopArt(resultJson) {
@@ -151,13 +178,15 @@ async function getTopArt(resultJson) {
         }
     }
 
+    var artCap = 20;
+    var numArt = 0;
     const artHolder = document.createElement('div');
     artHolder.setAttribute('class', 'track');
     for (const [artist, track] of topTracks) {
         artUrl = await getAlbumArt(track, artist)
-        console.log(artUrl)
 
-        if(artUrl){
+        if(artUrl && numArt < artCap){ // cap art to not get rate limited
+            numArt++;
             const art = document.createElement('img');
             art.setAttribute('src', artUrl);
             artHolder.append(art)
@@ -173,59 +202,8 @@ async function getTopArt(resultJson) {
         }
 
     }
-
+    document.getElementById('displayRight').replaceChildren()// remove old art if its there
     document.getElementById('displayRight').append(artHolder)
-}
-
-
-async function addArt(tracks){
-    console.log(tracks)
-
-    var artists = [];
-
-    tracks.toptracks.track.forEach(async (track) => {
-        // only one img per artist
-        if(!artists.includes(track.artist.name)){
-
-                for (const [artist, track] of topTracks) {
-                    artUrl = await getAlbumArt(track, artist)
-
-                    if(artUrl){
-                        artists.push(track.artist.name)
-
-                        const art = document.createElement('img');
-                        art.setAttribute('src', artUrl);
-                        artHolder.append(art)
-
-                        VanillaTilt.init(art, {
-                            max: 10,     
-                            scale: 1.05, 
-                            speed: 700, 
-                            glare: true,
-                            'max-glare': 0.3,
-                        });
-
-                    }
-
-                }
-
-            artists.push(track.artist.name)
-            const img = document.createElement('img');
-            const titled = document.createElement('td');
-            const artistd = document.createElement('td');
-            const playcountd = document.createElement('td');
-
-            titled.textContent = track.name
-            artistd.textContent = track.artist.name
-            playcountd.textContent = track.playcount
-
-            r.append(titled)
-            r.append(artistd)
-            r.append(playcountd)
-
-            trackTable.append(r)
-        }
-    });
 }
 
 async function addUserTracks(tracks) {
@@ -253,11 +231,15 @@ async function addUserTracks(tracks) {
 
 }
 
+async function init() {
+    try {
+        const tracks = await getUserTracks(username, 'overall', 200);
 
+        addUserTracks(tracks);
+        await loadTables(tracks);
+    } finally {
+        document.getElementById('loadingmsg').classList.add('hidden');
+    }
+}
 
-
-window.onload = loadTables;
-
-
-
-//window.onload = addUserTracks(await getUserTracks(username, 'overall', 10));
+window.onload = init;
