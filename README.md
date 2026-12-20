@@ -1,9 +1,11 @@
 # README
 
-title: 
+
+Project Title: 
 ## Music Data Visualizer
 
-description:
+Description:
+
 This project accesses last.fm data and shows the user's top tracks, albums, and artists from a given time period. It also keeps track of its user's top tracks and has a page showing the site's user's top tracks. It uses modern CSS and JS libraries to also display album art from the top tracks. The site is designed for all modern desktop browsers and is mostly tested in chrome and firefox.
 
 the developer manual can be found below:
